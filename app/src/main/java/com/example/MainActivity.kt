@@ -183,10 +183,6 @@ private fun PayLiteAppShell(
     val showPrivacyPage by vm.showPrivacyPage.collectAsStateWithLifecycle()
     val checkoutSheetSessionId by vm.checkoutSheetSessionId.collectAsStateWithLifecycle()
     val lastAutoPayOutcome by vm.lastAutoPayOutcome.collectAsStateWithLifecycle()
-    val showSetupWizard by vm.showSetupWizard.collectAsStateWithLifecycle()
-    val showPrivacyPage by vm.showPrivacyPage.collectAsStateWithLifecycle()
-    val checkoutSheetSessionId by vm.checkoutSheetSessionId.collectAsStateWithLifecycle()
-    val lastAutoPayOutcome by vm.lastAutoPayOutcome.collectAsStateWithLifecycle()
 
     val copy = remember(languageCode) { AppStrings.forCode(languageCode) }
     val direction = if (AppStrings.isRtl(languageCode)) LayoutDirection.Rtl else LayoutDirection.Ltr

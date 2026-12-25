@@ -525,23 +525,6 @@ object PayLiteEngine {
 </button>"""
     }
 
-    fun buildGatewayPayJsSnippet(
-        businessName: String,
-        apiKeyHint: String,
-        amountPaise: Long,
-        orderToken: String,
-    ): String {
-        val safeName = businessName.ifBlank { "My Store" }.replace("\"", "'")
-        return """<!-- Replace host with your deployed PayLite server URL -->
-<script src="https://YOUR-PAYLITE-SERVER/pay.js"
-  data-key="$apiKeyHint"
-  data-business="$safeName">
-</script>
-<button data-pay-amount="$amountPaise" data-order-token="$orderToken">
-  Pay ${formatInr(amountPaise)}
-</button>"""
-    }
-
     fun buildReceiptText(
         session: PaymentSession,
         appName: String,

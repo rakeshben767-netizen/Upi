@@ -22,15 +22,6 @@ enum class UpiAppTarget(
     PAYTM("Paytm", "net.one97.paytm"),
 }
 
-enum class UpiAppTarget(
-    val displayName: String,
-    val packageName: String,
-) {
-    GPAY("GPay", "com.google.android.apps.nbu.paisa.user"),
-    PHONEPE("PhonePe", "com.phonepe.app"),
-    PAYTM("Paytm", "net.one97.paytm"),
-}
-
 object ShareHelper {
 
     fun copyText(context: Context, label: String, text: String) {
@@ -49,21 +40,6 @@ object ShareHelper {
             false
         } catch (_: Exception) {
             false
-        }
-    }
-
-    fun launchSpecificUpiApp(context: Context, upiUri: String, target: UpiAppTarget): Boolean {
-        val targeted = Intent(Intent.ACTION_VIEW, Uri.parse(upiUri)).apply {
-            setPackage(target.packageName)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        return try {
-            context.startActivity(targeted)
-            true
-        } catch (_: ActivityNotFoundException) {
-            launchUpiApp(context, upiUri)
-        } catch (_: Exception) {
-            launchUpiApp(context, upiUri)
         }
     }
 

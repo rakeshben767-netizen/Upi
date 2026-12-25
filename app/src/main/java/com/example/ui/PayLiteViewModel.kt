@@ -94,18 +94,6 @@ class PayLiteViewModel(
     private val _lastAutoPayOutcome = MutableStateFlow<AutoPayOutcome?>(null)
     val lastAutoPayOutcome: StateFlow<AutoPayOutcome?> = _lastAutoPayOutcome.asStateFlow()
 
-    private val _showSetupWizard = MutableStateFlow(false)
-    val showSetupWizard: StateFlow<Boolean> = _showSetupWizard.asStateFlow()
-
-    private val _showPrivacyPage = MutableStateFlow(false)
-    val showPrivacyPage: StateFlow<Boolean> = _showPrivacyPage.asStateFlow()
-
-    private val _checkoutSheetSessionId = MutableStateFlow<String?>(null)
-    val checkoutSheetSessionId: StateFlow<String?> = _checkoutSheetSessionId.asStateFlow()
-
-    private val _lastAutoPayOutcome = MutableStateFlow<AutoPayOutcome?>(null)
-    val lastAutoPayOutcome: StateFlow<AutoPayOutcome?> = _lastAutoPayOutcome.asStateFlow()
-
     val userProfile: StateFlow<UiState<UserProfile?>> =
         repository.observeUserProfile(currentUserId).asUiState()
 
